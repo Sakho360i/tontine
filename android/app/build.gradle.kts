@@ -26,8 +26,11 @@ android {
             // Remplacez par l'adresse de votre service Render
             buildConfigField("String", "API_URL", "\"https://tontine-solidaire-api.onrender.com/\"")
             manifestPlaceholders["cleartext"] = "false"
-            isMinifyEnabled = true
+            isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Signature de test pour pouvoir installer l'APK directement.
+            // Avant de publier sur le Play Store, créez votre propre keystore (Build > Generate Signed Bundle).
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
