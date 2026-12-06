@@ -1,0 +1,24 @@
+# Déploiement Render (Blueprint) : API + base PostgreSQL
+services:
+  - type: web
+    name: tontine-solidaire-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tontine-solidaire-db
+          property: connectionString
+
+databases:
+  - name: tontine-solidaire-db
+    plan: free
+    databaseName: tontine

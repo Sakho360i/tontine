@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TontineSolidaire" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FF0B6E4F</item>
+    </style>
+</resources>
